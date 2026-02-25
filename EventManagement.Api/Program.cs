@@ -13,7 +13,12 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<EventManagement.Api.Repositories.IEventRepository, EventManagement.Api.Repositories.EventRepository>();
+builder.Services.AddScoped<EventManagement.Api.Repositories.IRegistrationRepository, EventManagement.Api.Repositories.RegistrationRepository>();
 builder.Services.AddScoped<EventManagement.Api.Services.IEventService, EventManagement.Api.Services.EventService>();
+builder.Services.AddScoped<EventManagement.Api.Services.IRegistrationServices, EventManagement.Api.Services.RegistrationServices>();
+builder.Services.AddScoped<EventManagement.Api.Services.IUserService, EventManagement.Api.Services.UserService>();
+builder.Services.AddScoped<EventManagement.Api.Repositories.IUserRepository, EventManagement.Api.Repositories.UserRepository>();
+
 
 var app = builder.Build();
 
